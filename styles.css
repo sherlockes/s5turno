@@ -1,0 +1,769 @@
+:root {
+  --bg-page: #8fd6a9;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f8fafc;
+  --border-color: #bfe3cd;
+  --border-strong: #9ccdb0;
+  --text-main: #0f172a;
+  --text-muted: #2d4f3e;
+  --text-soft: #374151;
+
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --primary-ring: rgba(37, 99, 235, 0.18);
+
+  --danger: #dc2626;
+  --danger-bg: #fef2f2;
+  --danger-border: #fecaca;
+  --danger-hover: #fee2e2;
+
+  /* Colores de turnos */
+  --manana-bg: #fef3c7;
+  --manana-border: #f59e0b;
+  --manana-text: #92400e;
+
+  --tarde-bg: #dbeafe;
+  --tarde-border: #3b82f6;
+  --tarde-text: #1e40af;
+
+  --noche-bg: #ede9fe;
+  --noche-border: #8b5cf6;
+  --noche-text: #5b21b6;
+
+  --sobrante-bg: #ffedd5;
+  --sobrante-border: #f97316;
+  --sobrante-text: #9a3412;
+
+  --vacaciones-bg: #e2e8f0;
+  --vacaciones-border: #94a3b8;
+  --vacaciones-text: #475569;
+
+  --quitar-bg: #ffffff;
+  --quitar-border: #94a3b8;
+  --quitar-text: #64748b;
+
+  --otro-bg: #f1f5f9;
+  --otro-border: #cbd5e1;
+  --otro-text: #334155;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.06);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.app-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 28px 20px 48px;
+}
+
+/* ===== CABECERA ===== */
+
+.app-header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: 1.875rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-main);
+}
+
+.app-subtitle {
+  margin: 6px 0 0;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+/* ===== PANEL DE CONFIGURACIÓN (TARJETAS) ===== */
+
+.config-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 20px;
+}
+
+.card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+.card-title {
+  margin: 0 0 14px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.card-hint {
+  margin: -8px 0 12px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.fields-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field-label {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-soft);
+}
+
+input[type="date"],
+select {
+  width: 100%;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 0.925rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+input[type="date"]:focus,
+select:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-ring);
+}
+
+/* ===== BOTONES ===== */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 16px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.08s ease;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-primary {
+  background-color: var(--primary);
+  color: #ffffff;
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-primary:hover {
+  background-color: var(--primary-hover);
+}
+
+.btn-secondary {
+  background-color: var(--bg-subtle);
+  color: var(--text-main);
+  border-color: var(--border-strong);
+}
+
+.btn-secondary:hover {
+  background-color: #eef2f6;
+}
+
+.btn-danger-outline {
+  background-color: var(--bg-surface);
+  color: var(--danger);
+  border-color: var(--danger-border);
+}
+
+.btn-danger-outline:hover {
+  background-color: var(--danger-bg);
+}
+
+.btn-block-mt {
+  margin-top: 12px;
+}
+
+/* ===== BARRA DE ACCIONES ===== */
+
+.actions-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 16px 20px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.actions-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* ===== LISTAS DE CHIPS / FECHAS ===== */
+
+.chip-list {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip-list:empty {
+  margin-top: 0;
+}
+
+.chip-list li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 6px 4px 10px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-soft);
+}
+
+.chip-list li button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.chip-list li button:hover {
+  background-color: var(--danger-hover);
+  color: var(--danger);
+}
+
+/* ===== SECCIONES DE CALENDARIO ===== */
+
+.section-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 22px;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 24px;
+}
+
+.section-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.section-header h2 {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+/* ===== LEYENDA ===== */
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  border: 1px solid transparent;
+}
+
+.legend-item[hidden] {
+  display: none;
+}
+
+.legend-item.total-trabajados {
+  background: var(--text-main);
+  color: #ffffff;
+  border-color: var(--text-main);
+}
+
+.legend-item.total-festivos {
+  background: #ecfdf5;
+  color: #065f46;
+  border-color: #34d399;
+}
+
+.print-only-title {
+  display: none;
+}
+
+.legend-item.manana {
+  background: var(--manana-bg);
+  color: var(--manana-text);
+  border-color: var(--manana-border);
+}
+
+.legend-item.tarde {
+  background: var(--tarde-bg);
+  color: var(--tarde-text);
+  border-color: var(--tarde-border);
+}
+
+.legend-item.noche {
+  background: var(--noche-bg);
+  color: var(--noche-text);
+  border-color: var(--noche-border);
+}
+
+.legend-item.sobrante {
+  background: var(--sobrante-bg);
+  color: var(--sobrante-text);
+  border-color: var(--sobrante-border);
+}
+
+/* ===== CUADRÍCULA ANUAL DE MESES ===== */
+
+.calendar-grid-year {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  gap: 18px;
+}
+
+.calendar-empty {
+  text-align: center;
+  padding: 36px 16px;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-md);
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  background: var(--bg-subtle);
+}
+
+.preview-mes {
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 12px;
+  background: var(--bg-subtle);
+}
+
+.preview-mes h4 {
+  margin: 0 0 10px;
+  text-align: center;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.calendario {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.dia {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  min-height: 50px;
+  padding: 4px 3px;
+  font-size: 0.68rem;
+  line-height: 1.2;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  text-align: center;
+  overflow: hidden;
+  transition: transform 0.1s ease;
+}
+
+.dia.cabecera {
+  min-height: 28px;
+  background: transparent;
+  border: none;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  justify-content: center;
+  padding: 2px;
+}
+
+.numero {
+  font-weight: 700;
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+  display: block;
+}
+
+.dia .numero.numero-festivo {
+  color: #dc2626;
+}
+
+.turno-etiqueta {
+  font-weight: 600;
+  font-size: 0.64rem;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+/* Colores por tipo */
+
+.dia.manana {
+  background: var(--manana-bg);
+  border-color: var(--manana-border);
+  color: var(--manana-text);
+}
+
+.dia.tarde {
+  background: var(--tarde-bg);
+  border-color: var(--tarde-border);
+  color: var(--tarde-text);
+}
+
+.dia.noche {
+  background: var(--noche-bg);
+  border-color: var(--noche-border);
+  color: var(--noche-text);
+}
+
+.dia.sobrante {
+  background: var(--sobrante-bg);
+  border-color: var(--sobrante-border);
+  color: var(--sobrante-text);
+}
+
+.dia.vacaciones {
+  background: var(--vacaciones-bg);
+  border-color: var(--vacaciones-border);
+  color: var(--vacaciones-text);
+}
+
+.dia.quitar {
+  background: var(--quitar-bg);
+  border-color: var(--quitar-border);
+  border-style: dashed;
+  color: var(--quitar-text);
+}
+
+.dia.otro {
+  background: var(--otro-bg);
+  border-color: var(--otro-border);
+  color: var(--otro-text);
+}
+
+/* ===== IMPORTADOR / PREVISUALIZADOR ICS ===== */
+
+.ics-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+input[type="file"] {
+  flex: 1 1 260px;
+  padding: 6px;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+  color: var(--text-soft);
+  font-family: inherit;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+input[type="file"]::file-selector-button {
+  margin-right: 12px;
+  padding: 7px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+input[type="file"]::file-selector-button:hover {
+  background: #eef2f6;
+}
+
+/* ===== RESPONSIVE MÓVIL ===== */
+
+@media (max-width: 768px) {
+  .app-container {
+    padding: 16px 12px 36px;
+  }
+
+  .app-header {
+    margin-bottom: 18px;
+  }
+
+  .app-header h1 {
+    font-size: 1.5rem;
+  }
+
+  .config-grid,
+  .fields-row {
+    grid-template-columns: 1fr;
+  }
+
+  .fields-row.fields-row--inline-mobile {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    align-items: end;
+  }
+
+  .fields-row.fields-row--inline-mobile input[type="date"],
+  .fields-row.fields-row--inline-mobile select {
+    padding: 0 6px;
+    font-size: 0.88rem;
+  }
+
+  .card,
+  .section-card,
+  .actions-bar {
+    padding: 16px;
+  }
+
+  .actions-bar,
+  .actions-group {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .btn {
+    width: 100%;
+    height: 44px;
+    font-size: 0.95rem;
+  }
+
+  input[type="date"],
+  select {
+    height: 44px;
+    font-size: 1rem;
+  }
+
+  .calendar-grid-year {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .calendario {
+    gap: 3px;
+  }
+
+  .dia {
+    min-height: 48px;
+    padding: 4px 2px;
+  }
+
+  .numero {
+    font-size: 0.85rem;
+  }
+
+  .turno-etiqueta {
+    font-size: 0.62rem;
+  }
+}
+
+/* ===== IMPRESIÓN / PDF (1 PÁGINA A4 VERTICAL) ===== */
+
+@page {
+  size: A4 portrait;
+  margin: 6mm;
+}
+
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100%;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-title {
+    display: block !important;
+    margin: 0;
+    font-size: 12.5pt;
+    font-weight: 700;
+    color: #0f172a;
+    text-align: center;
+  }
+
+  .app-container {
+    max-width: none !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .print-section {
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: transparent !important;
+  }
+
+  .print-section .section-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2mm;
+    margin-bottom: 3mm;
+    padding-bottom: 2mm;
+    border-bottom: 0.5pt solid #cbd5e1;
+  }
+
+  .legend {
+    gap: 4px;
+    justify-content: center;
+  }
+
+  .legend-item {
+    padding: 2px 7px;
+    font-size: 7.2pt;
+    border-width: 0.6pt;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .calendar-grid-year {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 2.5mm !important;
+  }
+
+  .preview-mes {
+    padding: 1.5mm !important;
+    border-width: 0.6pt;
+    border-radius: 4px !important;
+    background: #f8fafc !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .preview-mes h4 {
+    font-size: 8.2pt !important;
+    margin: 0 0 1mm !important;
+  }
+
+  .calendario {
+    gap: 1px !important;
+  }
+
+  .dia {
+    min-height: 0 !important;
+    height: 8mm !important;
+    padding: 0.5px 1px !important;
+    border-width: 0.5pt;
+    border-radius: 2px !important;
+    justify-content: center !important;
+    gap: 0.5px;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .dia.cabecera {
+    height: 3.4mm !important;
+    font-size: 6pt !important;
+    padding: 0 !important;
+  }
+
+  .numero {
+    font-size: 7pt !important;
+    line-height: 1 !important;
+  }
+
+  .dia .numero.numero-festivo {
+    color: #dc2626 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .turno-etiqueta {
+    font-size: 4.8pt !important;
+    line-height: 1 !important;
+  }
+}
